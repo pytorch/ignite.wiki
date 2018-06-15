@@ -2,18 +2,46 @@
 
 # Maintainer notes
 
-## How to create pip/conda builds
+## How to create and upload pip/conda builds
 
-### `pip`
+At first, we build `universal` wheels and tars:
+```
+git checkout vX.Y.Z
+python setup.py sdist bdist_wheel
+```
+
+### Upload to `pypi`
 
 ```
-...
+twine upload dist/*
 ```
 
-### `conda`
+or for testing purposes it is possible to upload to `test.pypi`:
+```
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+
+### Build and upload `conda` package
+
+We are following this [guide](https://docs.anaconda.com/anaconda-repository/user-guide/tasks/pkgs/use-pkg-managers#working-with-pypi-packages)
 
 ```
-...
+conda skeleton pypi pytorch-ignite
+conda config --set anaconda_upload yes
+anaconda login
+conda build .
+```
+
+## How to update [documentation](https://pytorch.org/ignite/)
+
+All you have to do to update the site is modify the `gh-pages` branch.
+For example, regenerating docs is:
+```
+cd docs
+pip install -r requirements.txt
+make clean
+make html
+# copy build/html into gh-pages branch, commit, push
 ```
 
 ## README 
