@@ -1,7 +1,4 @@
 
-
-# Maintainer notes
-
 ## How to create and upload pip/conda builds
 
 At first, we build `universal` wheels and tars:
