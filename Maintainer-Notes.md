@@ -40,7 +40,6 @@ make clean
 make html
 # copy build/html into gh-pages branch, commit, push
 ```
-/!\ **Do not add `_modules/ignite/` to the repository** /!\
 
 ## README 
 
