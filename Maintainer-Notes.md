@@ -20,8 +20,6 @@ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 
 ### Build and upload `conda` package
 
-We are following this [guide](https://docs.anaconda.com/anaconda-repository/user-guide/tasks/pkgs/use-pkg-managers#working-with-pypi-packages)
-
 ```
 conda skeleton pypi pytorch-ignite
 conda config --set anaconda_upload yes
