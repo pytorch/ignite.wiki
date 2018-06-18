@@ -27,6 +27,8 @@ anaconda login
 conda build .
 ```
 
+More info [here](https://conda.io/docs/user-guide/tutorials/build-pkgs-skeleton.html)
+
 ## How to update [documentation](https://pytorch.org/ignite/)
 
 All you have to do to update the site is modify the `gh-pages` branch.
