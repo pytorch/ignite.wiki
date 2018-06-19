@@ -32,7 +32,9 @@ If build with python3, remove also `enum34`.
 conda config --set anaconda_upload yes
 anaconda login
 conda build .
+conda build . --python 2.7
 ```
+
 
 More info [here](https://conda.io/docs/user-guide/tutorials/build-pkgs-skeleton.html)
 
