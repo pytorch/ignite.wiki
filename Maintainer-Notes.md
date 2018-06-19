@@ -33,7 +33,8 @@ If build with python3, comment also `enum34`.
 ```
 conda config --set anaconda_upload yes
 anaconda login
-conda build .
+conda build . --python 3.6
+conda build . --python 3.5
 # Do not forget to uncomment enum34 dependency
 conda build . --python 2.7
 ```
