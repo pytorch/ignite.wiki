@@ -44,9 +44,12 @@ More info [here](https://conda.io/docs/user-guide/tutorials/build-pkgs-skeleton.
 
 
 
-## How to update [documentation](https://pytorch.org/ignite/)
+## How to manually update [documentation](https://pytorch.org/ignite/)
 
-All you have to do to update the site is modify the `gh-pages` branch.
+**Today the documentation is automatically built when PR is merged to the master. History of builds is not 
+conserved. If you push manually some changes, they will be rewritten by the next doc deployment.**
+
+All you have to do to update the site is to modify the `gh-pages` branch.
 For example, regenerating docs is:
 ```
 cd docs
