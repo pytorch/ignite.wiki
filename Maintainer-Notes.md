@@ -1,3 +1,69 @@
+# How to create a release
+
+This should be very simple, just create a release using Github interface and a corresponding will be upload to [pypi](https://pypi.org/project/pytorch-ignite/) and [conda](https://anaconda.org/pytorch/ignite).
+
+## Automatic PyPI wheels+tar upload
+
+PyPI wheels and tars can be built and upload using Travis as deploy phase in the test stage:
+```
+# PyPI Deployment: https://docs.travis-ci.com/user/deployment/pypi/
+deploy:
+  provider: pypi
+  user: vfdev-5
+  # If password contains non alphanumeric characters
+  # https://github.com/travis-ci/dpl/issues/377
+  # pass it as secured variable
+  password: $PYPI_TOKEN
+  # otherwise, follow "How to encrypt the password": https://docs.travis-ci.com/user/encryption-keys/
+  # `travis encrypt deploy.password="password"`
+#    secure: "secured_password"
+
+  skip_cleanup: true
+  distributions: "sdist bdist_wheel"
+  on:
+    tags: true
+    python: "3.5"
+```
+
+## Automatic Conda wheels+tar upload
+
+TODO
+
+
+## Documentation automatic generation
+
+The documentation is automatically built and deployed when a PR is merged to `master`. Documentation is deployed at https://pytorch.org/ignite and corresponds to `master` of the repository and not the latest stable version.
+History of builds is not conserved, so if you push manually some changes, they will be rewritten by the next doc deployment.
+
+Automatic deployment is done in `.travis.yml` in the stage `docs`:
+```yaml
+    # GitHub Pages Deployment: https://docs.travis-ci.com/user/deployment/pages/
+    - stage: docs
+      python: "3.5"
+      install:
+        # Minimal install : ignite and dependencies just to build the docs
+        - pip install -r docs/requirements.txt
+        - pip install http://download.pytorch.org/whl/cpu/torch-0.4.1-cp35-cp35m-linux_x86_64.whl
+        # `pip install .` vs `python setup.py install` : 1st works better to produce _module/ignite with source links
+        - pip install .
+      script:
+        - cd docs && make html
+        # Create .nojekyll file to serve correctly _static and friends
+        - touch build/html/.nojekyll
+      after_success: # Nothing to do
+      deploy:
+        provider: pages
+        skip-cleanup: true
+        github-token: $GITHUB_TOKEN  # Set in the settings page of your repository, as a secure variable
+        keep-history: false
+        local_dir: docs/build/html
+        on:
+          branch: master
+```
+
+
+
+# How to manually create a release
 
 ## How to create and upload pip/conda builds
 
@@ -45,9 +111,6 @@ More info [here](https://conda.io/docs/user-guide/tutorials/build-pkgs-skeleton.
 
 
 ## How to manually update [documentation](https://pytorch.org/ignite/)
-
-**Today the documentation is automatically built when PR is merged to the master. History of builds is not 
-conserved. If you push manually some changes, they will be rewritten by the next doc deployment.**
 
 All you have to do to update the site is to modify the `gh-pages` branch.
 For example, regenerating docs is:
