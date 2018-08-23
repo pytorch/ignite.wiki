@@ -91,7 +91,10 @@ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
 conda skeleton pypi pytorch-ignite
 ```
-
+We would like to call the package `ignite` on conda, thus we need to modify `pytorch-ignite/meta.yaml`:
+```
+{% set name = "ignite" %}
+```
 As conda pytorch dependency name (`pytorch`) is different of pip dependency `torch`, 
 we need to modify `pytorch-ignite/meta.yaml` file and replace `torch` -> `pytorch`.
 If build with python3, comment also `enum34`.
