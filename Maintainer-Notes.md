@@ -16,7 +16,7 @@ deploy:
   password: $PYPI_TOKEN
   # otherwise, follow "How to encrypt the password": https://docs.travis-ci.com/user/encryption-keys/
   # `travis encrypt deploy.password="password"`
-#    secure: "secured_password"
+  #  secure: "secured_password"
 
   skip_cleanup: true
   distributions: "sdist bdist_wheel"
@@ -27,7 +27,26 @@ deploy:
 
 ## Automatic Conda wheels+tar upload
 
-TODO
+This is done almost manually, we build 4 python versions (2.7, 3.5, 3.6, 3.7) for single platform (linux-64) and convert the artifacts to osx-64 and win-64:
+```
+before_deploy:
+  # Conda deploy if on tag
+  # ANACONDA_TOKEN should be provided by Travis
+  # How to generate ANACONDA_TOKEN: https://docs.anaconda.com/anaconda-cloud/user-guide/tasks/work-with-accounts#creating-access-tokens
+
+  # https://conda.io/docs/user-guide/tasks/build-packages/install-conda-build.html
+  - conda install -y conda-build conda-verify anaconda-client
+  - conda config --set anaconda_upload no
+  - conda build --quiet --no-test --output-folder conda_build conda.recipe
+  # Convert to other platforms: OSX, WIN
+  - conda convert --platform win-64 conda_build/linux-64/*.tar.bz2 -o conda_build/
+  - conda convert --platform osx-64 conda_build/linux-64/*.tar.bz2 -o conda_build/
+  # Upload to Anaconda
+  # We could use --all but too much platforms to uploaded
+  - ls conda_build/*/*.tar.bz2 | xargs -I {} anaconda -v -t $ANACONDA_TOKEN upload {}
+```
+
+The recipe `meta.yaml` to build package is provided in the folder `conda.recipe`.
 
 
 ## Documentation automatic generation
