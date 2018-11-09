@@ -33,6 +33,7 @@ before_deploy:
   # Conda deploy if on tag
   # ANACONDA_TOKEN should be provided by Travis
   # How to generate ANACONDA_TOKEN: https://docs.anaconda.com/anaconda-cloud/user-guide/tasks/work-with-accounts#creating-access-tokens
+  # We need a token with checked "Allow all API operations"
 
   # https://conda.io/docs/user-guide/tasks/build-packages/install-conda-build.html
   - conda install -y conda-build conda-verify anaconda-client
@@ -43,7 +44,7 @@ before_deploy:
   - conda convert --platform osx-64 conda_build/linux-64/*.tar.bz2 -o conda_build/
   # Upload to Anaconda
   # We could use --all but too much platforms to uploaded
-  - ls conda_build/*/*.tar.bz2 | xargs -I {} anaconda -v -t $ANACONDA_TOKEN upload {}
+  - ls conda_build/*/*.tar.bz2 | xargs -I {} anaconda -v -t $ANACONDA_TOKEN upload -u pytorch {}
 ```
 
 The recipe `meta.yaml` to build package is provided in the folder `conda.recipe`.
@@ -102,35 +103,6 @@ or for testing purposes it is possible to upload to `test.pypi`:
 ```
 twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
-
-### Build and upload `conda` package
-
-**NEED TO FIND SOME OTHER WAY TO BUILD IT**
-
-```
-conda skeleton pypi pytorch-ignite
-```
-We would like to call the package `ignite` on conda, thus we need to modify `pytorch-ignite/meta.yaml`:
-```
-{% set name = "ignite" %}
-```
-As conda pytorch dependency name (`pytorch`) is different of pip dependency `torch`, 
-we need to modify `pytorch-ignite/meta.yaml` file and replace `torch` -> `pytorch`.
-If build with python3, comment also `enum34`.
-
-```
-conda config --set anaconda_upload yes
-anaconda login
-conda build . --python 3.6
-conda build . --python 3.5
-# Do not forget to uncomment enum34 dependency
-conda build . --python 2.7
-```
-
-
-More info [here](https://conda.io/docs/user-guide/tutorials/build-pkgs-skeleton.html)
-
-
 
 ## How to manually update [documentation](https://pytorch.org/ignite/)
 
