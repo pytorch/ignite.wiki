@@ -142,7 +142,7 @@ trainer = create_supervised_trainer(model, optimizer, criterion)
 evaluator = create_supervised_evaluator(model, metrics={'accuracy': BinaryAccuracy()})
 
 
-@trainer.on(Events.ITERATION_COMPLETE)
+@trainer.on(Events.ITERATION_COMPLETED)
 def validate(trainer):
     if trainer.state.iteration % validate_every == 0:
         evaluator.run(val_loader)
@@ -153,7 +153,7 @@ def validate(trainer):
 
 checkpointer = ModelCheckpoint(checkpoint_dir, 'my_model',
                                save_interval=checkpoint_every, create_dir=True)
-trainer.add_event_handler(Events.ITERATION_COMPLETE, checkpointer, {'mymodel': model})
+trainer.add_event_handler(Events.ITERATION_COMPLETED, checkpointer, {'mymodel': model})
 
 
 trainer.run(train_loader, max_epochs=max_epochs)
