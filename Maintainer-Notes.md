@@ -139,7 +139,7 @@ checkpoint_every = 100
 
 trainer = create_supervised_trainer(model, optimizer, criterion)
 
-evaluator = create_supervised_evaluator(model, metrics={'accuracy': BinaryAccuracy()})
+evaluator = create_supervised_evaluator(model, metrics={'accuracy': Accuracy()})
 
 
 @trainer.on(Events.ITERATION_COMPLETED)
