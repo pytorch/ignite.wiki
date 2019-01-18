@@ -211,7 +211,7 @@ def train(model, optimizer, loss,
             if iteration % validate_every == 0:
                 binary_accuracy = validate(model, val_loader)
                 print("After {} iterations, binary accuracy = {:.2f}"
-                      .format(iterations, binary_accuracy))
+                      .format(iteration, binary_accuracy))
 
             if iteration % checkpoint_every == 0:
                 checkpoint(model, optimizer, checkpoint_dir)
