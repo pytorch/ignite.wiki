@@ -120,7 +120,7 @@ make html
 
 ### Side-by-side code compare
 
-[Image](https://github.com/pytorch/ignite/assets/ignite_vs_bare_pytorch.png) is created with PyCharm (Dracula Theme) with "Compare files" function and a screenshot resized to 1248x.
+[Image](https://github.com/pytorch/ignite/blob/master/assets/ignite_vs_bare_pytorch.png) is created with PyCharm (Dracula Theme) with "Compare files" function and a screenshot.
 
 Ignite (left side):
 ```python
