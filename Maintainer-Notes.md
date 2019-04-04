@@ -115,8 +115,9 @@ For example, regenerating docs is:
 ```
 cd docs
 pip install -r requirements.txt
-make clean
-make html
+pip install git+https://github.com/anmolsjoshi/sphinxcontrib-versioning.git
+sphinx-versioning --use-master-conf build --whitelist-branches master docs/source docs/build/html
+touch docs/build/html/.nojekyll
 # copy build/html into gh-pages branch, commit, push
 ```
 
