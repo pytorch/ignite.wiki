@@ -52,25 +52,29 @@ The recipe `meta.yaml` to build package is provided in the folder `conda.recipe`
 
 ## Documentation automatic generation
 
-The documentation is automatically built and deployed when a PR is merged to `master`. Documentation is deployed at https://pytorch.org/ignite and corresponds to `master` of the repository and not the latest stable version.
+The documentation is automatically built for master and all tags and deployed when a PR is merged to `master`. To build multiple versions we are using a [fork](https://github.com/anmolsjoshi/sphinxcontrib-versioning) of [sphinxcontrib-versioning](https://github.com/sphinxcontrib-versioning-ng/sphinxcontrib-versioning). Documentation is deployed at https://pytorch.org/ignite and contains a selector of versions.
 History of builds is not conserved, so if you push manually some changes, they will be rewritten by the next doc deployment.
 
 Automatic deployment is done in `.travis.yml` in the stage `docs`:
 ```yaml
-    # GitHub Pages Deployment: https://docs.travis-ci.com/user/deployment/pages/
-    - stage: docs
+# GitHub Pages Deployment: https://docs.travis-ci.com/user/deployment/pages/
+    - stage: Docs
       python: "3.5"
+      if: branch != nightly
+      # Use previously defined before_install
+      before_install: *before_install
+
       install:
-        # Minimal install : ignite and dependencies just to build the docs
         - pip install -r docs/requirements.txt
-        - pip install http://download.pytorch.org/whl/cpu/torch-0.4.1-cp35-cp35m-linux_x86_64.whl
-        # `pip install .` vs `python setup.py install` : 1st works better to produce _module/ignite with source links
-        - pip install .
+        - pip install git+https://github.com/anmolsjoshi/sphinxcontrib-versioning.git
+
       script:
-        - cd docs && make html
+        - sphinx-versioning --use-master-conf build --whitelist-branches master docs/source docs/build/html
         # Create .nojekyll file to serve correctly _static and friends
-        - touch build/html/.nojekyll
+        - touch docs/build/html/.nojekyll
       after_success: # Nothing to do
+
+      # Deploy built docs when PR is merged to master
       deploy:
         provider: pages
         skip-cleanup: true
