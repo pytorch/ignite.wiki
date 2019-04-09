@@ -222,3 +222,31 @@ def train(model, optimizer, loss,
                 checkpoint(model, optimizer, checkpoint_dir)
             iteration += 1
 ```
+
+
+## Get your contributors for this release
+
+```python
+import requests
+
+
+def get_datetime_of_latest_release():
+    r = requests.get('https://api.github.com/repos/pytorch/ignite/releases/latest')
+    assert r.status_code == 200
+    res = r.json()
+    assert "created_at" in res, "{}".format(res)
+    return res["created_at"]
+
+
+def get_contributors_since_latest_release():
+    dt = get_datetime_of_latest_release()
+    r = requests.get('https://api.github.com/repos/pytorch/ignite/commits?since={}&per_page=100'.format(dt))
+    assert r.status_code == 200
+    commits = r.json()
+    contributors = list(set([c['author']['login'] for c in commits]))
+    contributors = ["{}".format(c) for c in contributors]
+    return sorted(contributors)
+
+
+print(", ".join(get_contributors_since_latest_release()))
+```
