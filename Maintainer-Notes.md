@@ -197,30 +197,26 @@ def checkpoint(model, optimizer, checkpoint_dir):
     pass
 
 
-def train(model, optimizer, loss,
-          train_loader, val_loader,
-          max_epochs, validate_every,
-          checkpoint_every, checkpoint_dir):
-    model = model.train()
-    iteration = 0
+iteration = 0
 
-    for epoch in range(max_epochs):
-        for batch in train_loader:
-            optimizer.zero_grad()
-            input, target = batch
-            output = model(input)
-            loss = criterion(output, target)
-            loss.backward()
-            optimizer.step()
+for epoch in range(max_epochs):
+    for batch in train_loader:
+        model = model.train()
+        optimizer.zero_grad()
+        input, target = batch
+        output = model(input)
+        loss = criterion(output, target)
+        loss.backward()
+        optimizer.step()
 
-            if iteration % validate_every == 0:
-                binary_accuracy = validate(model, val_loader)
-                print("After {} iterations, binary accuracy = {:.2f}"
-                      .format(iteration, binary_accuracy))
+        if iteration % validate_every == 0:
+            binary_accuracy = validate(model, val_loader)
+            print("After {} iterations, binary accuracy = {:.2f}"
+                  .format(iteration, binary_accuracy))
 
-            if iteration % checkpoint_every == 0:
-                checkpoint(model, optimizer, checkpoint_dir)
-            iteration += 1
+        if iteration % checkpoint_every == 0:
+            checkpoint(model, optimizer, checkpoint_dir)
+        iteration += 1
 ```
 
 
