@@ -128,7 +128,8 @@ touch docs/build/html/.nojekyll
 [Image](https://github.com/pytorch/ignite/blob/master/assets/ignite_vs_bare_pytorch.png) is created with PyCharm (Dracula Theme) with "Compare files" function and a screenshot. Line spacing ~1.1
 
 Ignite (left side):
-```pythonmodel = Net()
+```python
+model = Net()
 train_loader, val_loader = get_data_loaders(train_batch_size, val_batch_size)
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.8)
 criterion = torch.nn.NLLLoss()
