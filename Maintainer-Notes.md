@@ -125,59 +125,48 @@ touch docs/build/html/.nojekyll
 
 ### Side-by-side code compare
 
-[Image](https://github.com/pytorch/ignite/blob/master/assets/ignite_vs_bare_pytorch.png) is created with PyCharm (Dracula Theme) with "Compare files" function and a screenshot.
+[Image](https://github.com/pytorch/ignite/blob/master/assets/ignite_vs_bare_pytorch.png) is created with PyCharm (Dracula Theme) with "Compare files" function and a screenshot. Line spacing ~1.1
 
 Ignite (left side):
-```python
-model = Net()
-
+```pythonmodel = Net()
 train_loader, val_loader = get_data_loaders(train_batch_size, val_batch_size)
-
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.8)
-
 criterion = torch.nn.NLLLoss()
 
 max_epochs = 10
 validate_every = 100
 checkpoint_every = 100
 
-
 trainer = create_supervised_trainer(model, optimizer, criterion)
-
 evaluator = create_supervised_evaluator(model, metrics={'accuracy': Accuracy()})
 
-
-@trainer.on(Events.ITERATION_COMPLETED)
+@trainer.on(Events.ITERATION_COMPLETED(every=validate_every))
 def validate(trainer):
-    if trainer.state.iteration % validate_every == 0:
-        evaluator.run(val_loader)
-        metrics = evaluator.state.metrics
-        print("After {} iterations, binary accuracy = {:.2f}"
-              .format(trainer.state.iteration, metrics['accuracy']))
+    evaluator.run(val_loader)
+    metrics = evaluator.state.metrics
+    print("After {} iterations, binary accuracy = {:.2f}"
+          .format(trainer.state.iteration, metrics['accuracy']))
 
 
-checkpointer = ModelCheckpoint(checkpoint_dir, 'my_model',
-                               save_interval=checkpoint_every, create_dir=True)
-trainer.add_event_handler(Events.ITERATION_COMPLETED, checkpointer, {'mymodel': model})
-
+checkpointer = ModelCheckpoint(checkpoint_dir, n_saved=3, create_dir=True)
+trainer.add_event_handler(Events.ITERATION_COMPLETED(every=checkpoint_every),
+                          checkpointer, {'mymodel': model})
 
 trainer.run(train_loader, max_epochs=max_epochs)
 ```
 
 and bare pytorch snippet (right side):
 ```python
+
+
 model = Net()
-
 train_loader, val_loader = get_data_loaders(train_batch_size, val_batch_size)
-
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.8)
-
 criterion = torch.nn.NLLLoss()
 
 max_epochs = 10
 validate_every = 100
 checkpoint_every = 100
-
 
 def validate(model, val_loader):
     model = model.eval()
@@ -195,7 +184,6 @@ def validate(model, val_loader):
 def checkpoint(model, optimizer, checkpoint_dir):
     # ...
     pass
-
 
 iteration = 0
 
@@ -217,6 +205,7 @@ for epoch in range(max_epochs):
         if iteration % checkpoint_every == 0:
             checkpoint(model, optimizer, checkpoint_dir)
         iteration += 1
+
 ```
 
 
