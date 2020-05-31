@@ -226,10 +226,21 @@ def get_datetime_of_latest_release():
 
 def get_contributors_since_latest_release():
     dt = get_datetime_of_latest_release()
-    r = requests.get('https://api.github.com/repos/pytorch/ignite/commits?since={}&per_page=100'.format(dt))
-    assert r.status_code == 200
-    commits = r.json()
-    contributors = list(set([c['author']['login'] for c in commits]))
+    contributors = []
+    page = 1
+    while True:
+        r = requests.get('https://api.github.com/repos/pytorch/ignite/commits?since={}&per_page=100&page={}'.format(dt, page))
+        assert r.status_code == 200, r
+        commits = r.json()
+        if len(commits) < 1:
+            break
+        unique_contribs = list(set([
+            c['author']['login'] for c in commits if ('author' in c) and (c['author'] is not None)
+        ]))
+        contributors += unique_contribs
+        page += 1
+
+    contributors = list(set(contributors))
     contributors = ["{}".format(c) for c in contributors]
     return sorted(contributors)
 
