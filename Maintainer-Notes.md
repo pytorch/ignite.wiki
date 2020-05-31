@@ -241,7 +241,7 @@ def get_contributors_since_latest_release():
         page += 1
 
     contributors = list(set(contributors))
-    contributors = ["{}".format(c) for c in contributors]
+    contributors = ["@{}".format(c) for c in contributors]
     return sorted(contributors)
 
 
