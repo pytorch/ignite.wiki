@@ -209,6 +209,13 @@ for epoch in range(max_epochs):
 
 ```
 
+### GIF teaser
+
+- On VSCode `assets/tldr/pytorch-ignite-teaser.py` with https://github.com/octref/polacode
+- Create GIF https://ezgif.com/maker/ezgif-5-4399340a-gif
+- Resized and added text
+
+
 
 ## Get your contributors for this release
 
@@ -247,3 +254,4 @@ def get_contributors_since_latest_release():
 
 print(", ".join(get_contributors_since_latest_release()))
 ```
+
