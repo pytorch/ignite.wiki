@@ -1,5 +1,3 @@
-# Migration from v0.3.0 to v0.4.0 note
-
 PyTorch-Ignite v0.4.0 has several backward compatibility breaking changes. Here we provide some information on how to adapt your code to v0.4.0.
 
 ## Simplified Engine
