@@ -56,5 +56,26 @@ criterion = ...
 trainer = create_supervised_trainer(model, optimizer, criterion, device="cuda")
 ```
 
+## Custom Events should inherit from `ignite.engine.EventEnum`
+
+In v0.4.0 all built-in and custom events inherit from `EventEnum`. To define user event class, we need obligatory to inherit from `EventEnum`:
+
+### Code v0.4.0
+
+```python
+from ignite.engine import EventEnum
+
+
+class BackpropEvents(EventEnum):
+    BACKWARD_STARTED = 'backward_started'
+    BACKWARD_COMPLETED = 'backward_completed'
+    OPTIM_STEP_COMPLETED = 'optim_step_completed'
+
+
+trainer = Engine(update)
+trainer.register_events(*BackpropEvents)
+```
+
+
 
 
