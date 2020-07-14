@@ -4,7 +4,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 
 ## Principal goals
 
-- continue maintaining high-quality, well-tested and documented core module.
+- continue maintaining high-quality, well-tested and documented modules.
 - provide XLA (e.g. TPU) support
 - provide Horovod distributed framework support inside `idist`
 - provide new higher-level API based on `Engine` to simplify the usage while keeping flexibility as a contrib module
