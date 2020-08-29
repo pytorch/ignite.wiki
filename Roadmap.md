@@ -39,13 +39,14 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 
 ### Integrations
 
-- Verify compatibility (ignite is not blocking) writing applications for Federated Learning
-- Verify compatibility (ignite is not blocking) writing applications with Distributed RPC framework
+- Verify compatibility (if ignite is not blocking) writing applications for Federated Learning
+- Verify compatibility (if ignite is not blocking) writing applications with Distributed RPC framework
 
 
 ### Communications
 
 - More applications and successful stories with PyTorch-Ignite
-- Trains Ignite server : https://app.ignite.trains.allegro.ai/projects
+- Showcase via Trains Ignite server : https://app.ignite.trains.allegro.ai/projects
+  - more experiments with Ignite from our users
 
 
