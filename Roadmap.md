@@ -25,7 +25,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 
 - XLA devices support via pytorch/xla
 - Horovod
-
+- Explore [DDP + RPC](https://github.com/pytorch/tutorials/blob/release/1.6/advanced_source/rpc_ddp_tutorial.rst#combining-distributed-dataparallel-with-distributed-rpc-framework)
 
 ### Higher-level API
 
