@@ -15,6 +15,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 
 - add typing to the whole package
 - adapt the code and add mypy check
+- merge contrib module into principal library ?
 
 #### Pre-built Docker images
 
