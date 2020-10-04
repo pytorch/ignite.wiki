@@ -28,6 +28,17 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 - Horovod
 - Explore [DDP + RPC](https://github.com/pytorch/tutorials/blob/release/1.6/advanced_source/rpc_ddp_tutorial.rst#combining-distributed-dataparallel-with-distributed-rpc-framework)
 
+### Metrics
+
+- All metrics work in distributed
+  - configurable distributed metrics reduce/gather methods
+- Minor improvements:
+  - better support of sklearn metrics
+  - Classification metrics with micro/macro options
+- Metrics for NLP: to define
+- Metrics for GANs: FID, PPL (#998)
+
+
 ### Higher-level API
 
 - push-button contrib trainers with AMP, distributed etc
