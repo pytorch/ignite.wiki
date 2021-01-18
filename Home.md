@@ -4,6 +4,8 @@ Welcome to the ignite wiki!
 - [Roadmap](https://github.com/pytorch/ignite/wiki/Roadmap)
 - [Migration from v0.3.0 to v0.4.0](https://github.com/pytorch/ignite/wiki/Migration-note-:-v0.3.0--to--v0.4.0)
 
+--- 
+- [GSoC 2021 project](https://github.com/pytorch/ignite/wiki/GSoC-2021-project)
 
 
 
