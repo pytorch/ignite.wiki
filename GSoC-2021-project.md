@@ -8,6 +8,8 @@ There few basic requirements for new contributors. They have to accomplish the f
 To be considered as a GSoC student, it is necessary to have **at least 3 accepted PRs** to the project. They can something small like a doc fix or a simple bug fix. Please, see [_help wanted_ issues](https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 
+a) a project title/description b) more detailed description of the project (2-5 sentences) c) expected outcomes d) skills required/preferred e) possible mentors. And if possible, an easy, medium or hard rating of each project.
+
 # Projects
 
 * [Improve Metrics module](#improve-metrics-module)
@@ -28,6 +30,22 @@ The plan for the improvements contains the following topics:
   - better support of sklearn metrics
   - classification metrics with micro/macro options
 
+### Expected outcome
+
+- Implemented new metrics for various tasks: mAP, ROUGE, FID
+- All library's metrics work in distributed configuration
+- Solved major metrics related issues: [#1284](https://github.com/pytorch/ignite/issues/1284), [#1283](https://github.com/pytorch/ignite/issues/1283), [#520](https://github.com/pytorch/ignite/issues/520), [#513](https://github.com/pytorch/ignite/issues/513)
+
+### Preferred skills and mindset
+
+- [x] Fluent with Python
+- [x] Already trained neural networks with PyTorch
+- [x] Willing to maintain AI-related open-source project
+- [x] Curiosity and motivation to learn new technical things
+
+### Complexity rating
+
+4 / 5
 
 ### Potential mentors:
 
@@ -44,6 +62,23 @@ Library provides a very flexible way to construct a model's trainer, however thi
   - Automatic Mixed Precision ([#1235](https://github.com/pytorch/ignite/issues/1235))
   - Distributed and other options, like automatic batch size via [toma](https://github.com/BlackHC/toma) etc
 - Create new examples using this Higher-level API
+
+
+### Expected outcome
+
+- Implemented new Higher-level API based on decided
+- Implemented helper methods to create new trainers
+- Implemented 2-3 examples with new Higher-level API
+
+### Preferred skills and mindset
+
+- [x] Fluent with Python
+- [x] Already trained neural networks with PyTorch
+- [x] Do not afraid of try/fail/succeed work
+
+### Complexity rating
+
+3 / 5
 
 
 ### Potential mentors:
