@@ -5,7 +5,7 @@ There few basic requirements for new contributors. They have to accomplish the f
 - [x] learn the [concepts of the project](https://pytorch.org/ignite/concepts.html)
 - [x] run some of our [examples](https://pytorch.org/ignite/examples.html) 
 
-To be considered as a GSoC student, it is necessary to have **at least 3 accepted PRs** to the project. They can something small like a doc fix or a simple bug fix. Please, see [_help wanted_ issues](https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+To be considered as a GSoC student, it is necessary to have **at least 3 accepted PRs** to the project. They can be something small like a doc fix or a simple bug fix. Please, see [_help wanted_ issues](https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 
 # Projects
