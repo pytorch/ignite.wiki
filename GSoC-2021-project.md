@@ -8,8 +8,6 @@ There few basic requirements for new contributors. They have to accomplish the f
 To be considered as a GSoC student, it is necessary to have **at least 3 accepted PRs** to the project. They can something small like a doc fix or a simple bug fix. Please, see [_help wanted_ issues](https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 
-a) a project title/description b) more detailed description of the project (2-5 sentences) c) expected outcomes d) skills required/preferred e) possible mentors. And if possible, an easy, medium or hard rating of each project.
-
 # Projects
 
 * [Improve Metrics module](#improve-metrics-module)
