@@ -55,11 +55,12 @@ The plan for the improvements contains the following topics:
 Library provides a very flexible way to construct a model's trainer, however this API can be optionally simplified further for a number of common tasks ([#912](https://github.com/pytorch/ignite/issues/912)). 
 
 - Implement a Higher-level API
-  - We can explore a solution with `Model.fit` API as [here](https://github.com/lRomul/argus).
-- Provide contrib trainers with
-  - Automatic Mixed Precision ([#1235](https://github.com/pytorch/ignite/issues/1235))
+  - We can explore a solution with `Model.fit` API as [here](https://github.com/lRomul/argus) and others from [#912](https://github.com/pytorch/ignite/issues/912).
+  - Prototype few solutions and analyze pros/cons of these approaches.
+- Work on providing a factory to create different `training_step` functions featured with
+  - Automatic Mixed Precision ([#1235](https://github.com/pytorch/ignite/issues/1235)): Nvidia/Apex or native AMP, TPU support
   - Distributed and other options, like automatic batch size via [toma](https://github.com/BlackHC/toma) etc
-- Create new examples using this Higher-level API
+- Create examples using new API
 
 
 ### Expected outcome
