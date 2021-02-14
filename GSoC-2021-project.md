@@ -56,6 +56,7 @@ Library provides a very flexible way to construct a model's trainer, however thi
 
 - Implement a Higher-level API
   - We can explore a solution with `Model.fit` API as [here](https://github.com/lRomul/argus) and others from [#912](https://github.com/pytorch/ignite/issues/912).
+    - Nice to have: a short document presenting all studied approaches with pros/cons.
   - Prototype few solutions and analyze pros/cons of these approaches.
     - We should keep in mind that adopted approach have to be "generic" (single/multiple models/optimizers, data sources etc).
 - Work on providing a factory to create different `training_step` functions featured with
