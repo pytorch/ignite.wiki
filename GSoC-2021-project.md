@@ -19,20 +19,39 @@ To be considered as a GSoC student, it is necessary to have **at least 3 accepte
 
 The plan for the improvements contains the following topics:
 - All metrics should work in distributed configuration ([#1284](https://github.com/pytorch/ignite/issues/1284))
-  - explore asymmetric distributed metrics computation. [PyTorch uneven distributed input support](https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.join).
-  - provide configurable distributed metrics reduce/gather methods ([#1242](https://github.com/pytorch/ignite/issues/1242))
-- Metrics for object detection task: implement mean Average Precision metric
-- Metrics for NLP: essential metrics for common tasks: ROUGE, BLEU, etc
-- Metrics for GANs: FID, PPL, others (see [#998](https://github.com/pytorch/ignite/issues/998))
+  - Update current implementation of few metrics that still do not support distributed configuration
+  - Implement the tests based on current testing practice
+  - Explore asymmetric distributed metrics computation: [PyTorch uneven distributed input support](https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.join)
+  - Provide configurable distributed metrics reduce/gather methods ([#1242](https://github.com/pytorch/ignite/issues/1242))
+- Provide new metrics for object detection task: implement mean Average Precision metric
+  - Implement the metric and its tests
+- Provide new metrics for NLP: essential metrics for common tasks: ROUGE, BLEU, etc
+  - Implement the metric and its tests
+- Provide new metrics for GANs: FID, PPL, others (see [#998](https://github.com/pytorch/ignite/issues/998))
+  - Implement the metric and its tests
+- Work on enabling label-wise metrics (Accuracy etc.) for multi-label problems ([#513](https://github.com/pytorch/ignite/issues/513))
+  - Prototype new API to add label-wise option for multi-label metrics
+  - Implement chosen API and implement the tests
 - Add minor improvements:
   - better support of sklearn metrics
   - classification metrics with micro/macro options
 
+
+One student can choose any of thoses topics and assuming ~175 hour per project is advised to pick at most 2 topics.
+
+
 ### Expected outcome
 
-- Implemented new metrics for various tasks: mAP, ROUGE, FID
-- All library's metrics work in distributed configuration
-- Solved major metrics related issues: [#1284](https://github.com/pytorch/ignite/issues/1284), [#1283](https://github.com/pytorch/ignite/issues/1283), [#520](https://github.com/pytorch/ignite/issues/520), [#513](https://github.com/pytorch/ignite/issues/513)
+We would expect at least 2 items from the list below to be done for this project:
+
+- Implemented one or two new metrics (e.g. mAP, ROUGE, BLEU, FID, etc).
+  - Optionally, create a basic example with its usage.
+- Implemented new tests to ensure that all library's metrics work in distributed configuration
+- Implemented configurable distributed metrics reduce/gather methods
+- Implemented label-wise API for related metrics
+
+In addition, it would be nice to have a short blog post communicating about the work done.
+
 
 ### Preferred skills and mindset
 
@@ -50,36 +69,52 @@ The plan for the improvements contains the following topics:
 * Victor [vfdev-5](https://github.com/vfdev-5)
 * Sylvain [sdesrozis](https://github.com/sdesrozis)
 
+
+
 ## Development of a Higher-level API
 
 Library provides a very flexible way to construct a model's trainer, however this API can be optionally simplified further for a number of common tasks ([#912](https://github.com/pytorch/ignite/issues/912)). 
 
-- Implement a Higher-level API
-  - We can explore a solution with `Model.fit` API as [here](https://github.com/lRomul/argus) and others from [#912](https://github.com/pytorch/ignite/issues/912).
-    - Nice to have: a short document presenting all studied approaches with pros/cons.
-  - Prototype few solutions and analyze pros/cons of these approaches.
-    - We should keep in mind that adopted approach have to be "generic" (single/multiple models/optimizers, data sources etc).
-- Work on providing a factory to create different `training_step` functions featured with
-  - Automatic Mixed Precision ([#1235](https://github.com/pytorch/ignite/issues/1235)): Nvidia/Apex or native AMP, TPU support
-  - Distributed and other options, like automatic batch size via [toma](https://github.com/BlackHC/toma) etc
+
+The plan for this project:
+- Explore existing open-source solutions
+  - List of most interesting implementations: [#912](https://github.com/pytorch/ignite/issues/912).
+  - Few points on how to assess existing solution:
+    - generic or task specific (can handle one or multiple models/optimizers, multiple data sources etc)
+    - out-of-the-box integration of software engineering features like experiment tracking systems, auto-checkpointing, automatic-mixed-precision, auto-batching, etc.
+    - API simplicity (e.g. 10k parameters vs compose things)
+    - Code maintenance
+  - Read 1 or 2 online short materials on how to design an API (for example, [link](https://storage.googleapis.com/pub-tools-public-publication-data/pdf/32713.pdf))
+- Create a short document presenting all studied solutions with pros/cons
+- Prototype your new API based on studied approaches
+  - Try to implement a self-supervised training or multi-models training algorithm using your API
+  - Nice to have features:
+    - Automatic integration of torch native Automatic Mixed Precision
+    - Distributed options
+    - Automatic batch size via [toma](https://github.com/BlackHC/toma)
+- Implement new API in the project's codebase
+  - Implement necessary tests
 - Create examples using new API
+- (Optionally) Short blog post communicating about the work done.
 
 
 ### Expected outcome
 
-- Implemented new Higher-level API based on decided
-- Implemented helper methods to create new trainers
-- Implemented 2-3 examples with new Higher-level API
+- Short document presenting all studied solutions with pros/cons
+- Implemented new Higher-level API with tests
+- Implemented 1-2 examples with new Higher-level API
+- (Optionally) Short blog post communicating about the work done. 
 
 ### Preferred skills and mindset
 
 - [x] Fluent with Python
 - [x] Already trained neural networks with PyTorch
 - [x] Do not afraid of try/fail/succeed work
+- [x] Want to learn on how to design an API
 
 ### Complexity rating
 
-3 / 5
+4 / 5
 
 
 ### Potential mentors:
