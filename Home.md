@@ -1,4 +1,4 @@
-Welcome to the ignite wiki!
+Welcome to PyTorch-Ignite wiki!
 
 - [The release notes for each release are here](https://github.com/pytorch/ignite/releases)
 - [Roadmap](https://github.com/pytorch/ignite/wiki/Roadmap)
