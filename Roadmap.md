@@ -38,11 +38,84 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 - Metrics for NLP: to define
 - Metrics for GANs: FID, PPL (#998)
 
+See also [related GSoC 2021 project idea description](https://github.com/pytorch/ignite/wiki/GSoC-2021-project#improve-metrics-module)
 
 ### Higher-level API
 
 - push-button contrib trainers with AMP, distributed etc
 - automatic batch size via [toma](https://github.com/BlackHC/toma)
+
+See also [related GSoC 2021 project idea description](https://github.com/pytorch/ignite/wiki/GSoC-2021-project#development-of-a-higher-level-api)
+
+### Refactor Engine
+
+Engine of 0.4.x version contains several major bugs related to the way we implemented events triggering and counting.
+In this case, events filtering requires state and corresponding attributes to be available which is not a nice design.
+To solve the following issues : https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22module%3A+engine%22
+it requires major Engine redesign while keeping as much as possible the backward compatibility.
+
+#### Run/Resume logic improvements
+
+<details>
+<summary>
+</summary>
+
+Currently, we have a bit unclear engine's behaviour about when restart from the beginning and when to continue.
+
+**Currently**
+```python
+# (re)start from 0 to 5
+engine.run(data, max_epochs=5) -> Engine run starting with max_epochs=5 => state.epoch=5
+
+# continue from 5 to 7
+engine.run(data, max_epochs=7) -> Engine run resuming from iteration 50, epoch 5 until 7 epochs => state.epoch=7
+
+# error
+engine.run(data, max_epochs=4) -> ValueError: Argument max_epochs should be larger than the start epoch
+
+# restart from 0 to 7 (As state.epoch == max_epochs(=7), this should be like that as we always do: evaluator.run(data) without any other instructions)
+engine.run(data, max_epochs=7) -> Engine run starting with max_epochs=7 => state.epoch=7
+
+# forced restart from 0 to 5
+engine.state.max_epochs = None
+engine.run(data, max_epochs=5) -> Engine run starting with max_epochs=5 => state.epoch=5
+
+# forced restart from 0 to 9, instead of continue from state.epoch=7
+engine.state.max_epochs = None
+engine.run(data, max_epochs=9) -> Engine run starting with max_epochs=9 => state.epoch=9
+```
+
+A proposition to change it slightly: "error" case and ugly `engine.state.max_epochs=None` solution.
+
+**Proposed API**
+
+```python
+# SAME. (re)start from 0 to 5
+engine.run(data, max_epochs=5) -> Engine run starting with max_epochs=5 => state.epoch=5
+
+# SAME. continue from 5 to 7
+engine.run(data, max_epochs=7) -> Engine run resuming from iteration 50, epoch 5 until 7 epochs => state.epoch=7
+
+# As max_epochs=4 <= state.epoch=7 => restart
+engine.run(data, max_epochs=4) -> Engine run starting with max_epochs=4 => state.epoch=4
+
+# restart from 0 to 4
+engine.run(data, max_epochs=4) -> Engine run starting with max_epochs=4 => state.epoch=4
+
+# Now (not forced) restart from 0 to 3 (as max_epochs=3 <= state.epoch=4 => restart)
+engine.run(data, max_epochs=3) -> Engine run starting with max_epochs=3 => state.epoch=3
+
+# SOMETHING TO CHANGE HERE. Forced restart from 0 to 9, instead of continue from state.epoch=3
+engine.state.max_epochs = None  # maybe, engine.reset() -> state.epoch=state.iteration=0,state.max_epochs=state.max_iters=None
+engine.run(data, max_epochs=9) -> Engine run starting with max_epochs=9 => state.epoch=9
+
+# In case of max_iters, we'll have to do:
+engine.run(data, max_iters=100) -> Engine run starting with max_iters=100 => state.iteration=100
+engine.state.max_iters = None
+engine.run(data, max_iters=100) -> Engine run starting with max_iters=100 => state.iteration=100
+# So there is no uniform API to restart engine...
+```
+</details>
 
 ### Helper on data management
 
@@ -58,7 +131,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 ### Communications
 
 - More applications and successful stories with PyTorch-Ignite
-- Showcase via Trains Ignite server : https://app.ignite.trains.allegro.ai/projects
+- Showcase via ClearML Ignite server :
   - more experiments with Ignite from our users
 
 
