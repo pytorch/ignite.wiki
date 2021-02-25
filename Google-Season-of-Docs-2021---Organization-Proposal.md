@@ -1,4 +1,4 @@
-_This is our organization proposal based on [official template](https://developers.google.com/season-of-docs/docs/org-proposal-template)_
+_This is our draft organization proposal based on [official template](https://developers.google.com/season-of-docs/docs/org-proposal-template)_
 
 # Refresh our documentation and tutorials - PyTorch-Ignite
 
