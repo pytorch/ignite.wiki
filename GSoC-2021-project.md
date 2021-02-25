@@ -1,3 +1,5 @@
+Google Summer of Code 2021 project
+
 ## Getting started
 
 There few basic requirements for new contributors. They have to accomplish the following steps:
