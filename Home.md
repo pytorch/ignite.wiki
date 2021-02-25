@@ -6,6 +6,7 @@ Welcome to PyTorch-Ignite wiki!
 
 --- 
 - [Google Summer of Code 2021 project](https://github.com/pytorch/ignite/wiki/GSoC-2021-project)
+- [Google Season of Docs 2021 Organization Proposal](https://github.com/pytorch/ignite/wiki/Google-Season-of-Docs-2021---Organization-Proposal)
 
 
 
