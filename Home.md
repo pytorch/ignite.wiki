@@ -5,7 +5,7 @@ Welcome to PyTorch-Ignite wiki!
 - [Migration from v0.3.0 to v0.4.0](https://github.com/pytorch/ignite/wiki/Migration-note-:-v0.3.0--to--v0.4.0)
 
 --- 
-- [Google Summer of Code 2021 project](https://github.com/pytorch/ignite/wiki/GSoC-2021-project)
+- [Google Summer of Code 2021 project](https://github.com/pytorch/ignite/wiki/Google-Summer-of-Code-2021-project)
 - [Google Season of Docs 2021 Organization Proposal](https://github.com/pytorch/ignite/wiki/Google-Season-of-Docs-2021---Organization-Proposal)
 
 
