@@ -28,6 +28,12 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 - Horovod
 - Explore [DDP + RPC](https://github.com/pytorch/tutorials/blob/release/1.6/advanced_source/rpc_ddp_tutorial.rst#combining-distributed-dataparallel-with-distributed-rpc-framework)
 
+- Better support different types of parallelism: data, model, pipeline.
+  - https://www.deepspeed.ai/tutorials/pipeline/
+  - https://cs.stanford.edu/~matei/papers/2019/sosp_pipedream.pdf
+  - https://cs.stanford.edu/~matei/papers/2019/sysml_parallelism_flexflow.pdf
+
+
 ### Metrics
 
 - All metrics work in distributed
