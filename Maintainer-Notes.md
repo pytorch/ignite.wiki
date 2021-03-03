@@ -1,8 +1,20 @@
-# How to create a release
+# How to create new release
 
-This should be very simple, just create a release using Github interface and a corresponding will be upload to [pypi](https://pypi.org/project/pytorch-ignite/) and [conda](https://anaconda.org/pytorch/ignite).
+- [ ] Cut a branch from master:
+  - Branch name should be "X.Y.Z" without prefix "v"
+  - Optionally, revert commits that should not go to the release
+- [ ] Draft new release note
+- [ ] Tag name: "vX.Y.Z"
+- [ ] Make sure to point to the branch (not master)
 
-## Automatic PyPI wheels+tar upload
+
+Created release binaries will be uploaded to [pypi](https://pypi.org/project/pytorch-ignite/) and [conda](https://anaconda.org/pytorch/ignite).
+
+See corresponding GitHub Actions:
+- https://github.com/pytorch/ignite/blob/master/.github/workflows/binaries-release.yml
+
+
+## Automatic PyPI wheels+tar upload with Travis (out-dated)
 
 PyPI wheels and tars can be built and upload using Travis as deploy phase in the test stage:
 ```
@@ -25,7 +37,7 @@ deploy:
     python: "3.5"
 ```
 
-## Automatic Conda wheels+tar upload
+## Automatic Conda wheels+tar upload (out-dated)
 
 This is done almost manually, we build 4 python versions (2.7, 3.5, 3.6, 3.7) for single platform (linux-64) and convert the artifacts to osx-64 and win-64:
 ```
