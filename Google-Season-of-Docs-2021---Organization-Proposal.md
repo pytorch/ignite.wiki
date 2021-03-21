@@ -48,6 +48,7 @@ In this project we plan to :
 ### Volunteers
 
 - Victor (@vfdev-5), can help with answering questions about the library and happy to review docs pull requests.
+- Taras (@trsvchn), can help with answering questions about the library and happy to review docs pull requests.
 - Sylvain (@sdesrozis), can occasionally help with docs pull requests reviews.
 - Ahmed (@ahmedo42), can help with answering questions about the library and happy to review docs pull requests.
 
