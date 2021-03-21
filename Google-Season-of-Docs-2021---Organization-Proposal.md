@@ -66,8 +66,8 @@ Budget item | Amount | Running/Total | 	Notes/justifications
 ---|---|---|---
 Technical writer work | 7000.00 | 7000.00 | 
 Volunteer stipends    |	500.00  | 8500.00 | 3 volunteer stipends x 500 each
-Project t-shirts (10 t-shirts) | 200.00 | 8800.00 | T-Shirts for the top 10 contributors and helpers
-Shipping cost of t-shirts | 100.00 | 8900.00 | 
+Project t-shirts (5 t-shirts) | 100.00 | 8600.00 | T-Shirts for the top 5 contributors and helpers
+Shipping cost of t-shirts | 50.00 | 8650.00 | 
 
 
 
