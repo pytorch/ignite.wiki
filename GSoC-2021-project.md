@@ -41,7 +41,7 @@ The plan for the improvements contains the following topics:
   - classification metrics with micro/macro options
 
 
-One student can choose any of thoses topics and assuming ~175 hour per project is advised to pick at most 2 topics.
+One student can choose any of thoses topics and assuming ~175 hours per project is advised to pick at most 2 topics.
 
 
 ### Expected outcome
