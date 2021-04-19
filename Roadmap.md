@@ -41,7 +41,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 - Minor improvements:
   - better support of sklearn metrics
   - Classification metrics with micro/macro options
-- Metrics for NLP: to define
+- Metrics for NLP: ROUGE, BLEU, METEOR, PPL
 - Metrics for GANs: FID, PPL (#998)
 
 See also [related GSoC 2021 project idea description](https://github.com/pytorch/ignite/wiki/GSoC-2021-project#improve-metrics-module)
