@@ -28,7 +28,7 @@ In this project we plan to :
 
 - Create a friction log of the current documentation for the use cases:
   - quick-start with the library for a specific task
-  - how to build more complex trainings: cross-validation, hyperparameter tunning
+  - how to build more complex trainings: cross-validation, hyperparameter tuning
   - how to extend our out-of-the-box features
 
 - Use the friction log as a guide to rewrite the documentation and examples keeping only essential and relevant information
