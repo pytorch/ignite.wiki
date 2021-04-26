@@ -63,7 +63,7 @@ Please include links to your technical writing work or portfolio/résumé/CV. Th
 
 ## Project budget
 
-Budget item | Amount | Running/Total | 	Notes/justifications
+Budget item | Amount (USD) | Running/Total (USD) | 	Notes/justifications
 ---|---|---|---
 Technical writer work | 7000.00 | 7000.00 | 
 Volunteer stipends    |	500.00  | 8500.00 | 3 volunteer stipends x 500 each
