@@ -60,13 +60,28 @@ In this case, events filtering requires state and corresponding attributes to be
 To solve the following issues : https://github.com/pytorch/ignite/issues?q=is%3Aissue+is%3Aopen+label%3A%22module%3A+engine%22
 it requires major Engine redesign while keeping as much as possible the backward compatibility.
 
+#### `Engine` derived from `EventsDriven`
+
+The idea is to split `Engine(Serializable)` -> `Engine(Serializable, EventsDriven)` where `EventsDriven` is a class responsible for events registration, triggering etc. Thus `Engine` will have only the logic to register necessary events and about how to run two loops.
+
+
+#### `Engine.run_one_epoch` as a public method
+
+Exposing `run_one_epoch` publicly would help user to combine their custom outer loops with Engine's one. 
+Required here:
+- https://github.com/pytorch/ignite/issues/1371
+- https://github.com/pytorch/ignite/issues/1382
+
+Tricky part is to resume from the stopped iteration if epoch length is not data size or data is an iterable.
+
 #### Run/Resume logic improvements
 
 <details>
 <summary>
+Details
 </summary>
 
-Currently, we have a bit unclear engine's behaviour about when restart from the beginning and when to continue.
+Currently, we have a bit unclear engine's behavior about when restart from the beginning and when to continue.
 
 **Currently**
 ```python
@@ -122,6 +137,9 @@ engine.run(data, max_iters=100) -> Engine run starting with max_iters=100 => sta
 # So there is no uniform API to restart engine...
 ```
 </details>
+
+- Fix #1521 issue
+
 
 ### Helper on data management
 
