@@ -140,6 +140,10 @@ engine.run(data, max_iters=100) -> Engine run starting with max_iters=100 => sta
 
 - Fix #1521 issue
 
+### Pipeline Parallelism support
+
+- https://github.com/pytorch/ignite/issues/1729
+- https://github.com/pytorch/ignite/issues/2008
 
 ### Helper on data management
 
