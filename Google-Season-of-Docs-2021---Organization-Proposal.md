@@ -50,12 +50,11 @@ In this project we plan to :
 - Victor (@vfdev-5), can help with answering questions about the library and happy to review docs pull requests.
 - Taras (@trsvchn), can help with answering questions about the library and happy to review docs pull requests.
 - Sylvain (@sdesrozis), can occasionally help with docs pull requests reviews.
-- Ahmed (@ahmedo42), can help with answering questions about the library and happy to review docs pull requests.
 
 ### Contact info
 
 Technical writers interested in working on this project should, either
-- a) send an email to vfdev.5@gmail.com (~contact@pytorch-ignite.ai~)
+- a) send an email to contact@pytorch-ignite.ai
 - b) or open a new [Github Discussion](https://github.com/pytorch/ignite/discussions) with a reference _GSoD2021_. 
 
 Please include links to your technical writing work or portfolio/résumé/CV. Thank you!
