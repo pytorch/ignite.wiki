@@ -11,7 +11,8 @@
 Created release binaries will be uploaded to [pypi](https://pypi.org/project/pytorch-ignite/) and [conda](https://anaconda.org/pytorch/ignite).
 
 See corresponding GitHub Actions:
-- https://github.com/pytorch/ignite/blob/master/.github/workflows/binaries-release.yml
+- https://github.com/pytorch/ignite/blob/master/.github/workflows/stable-release-anaconda.yml
+- https://github.com/pytorch/ignite/blob/master/.github/workflows/stable-release-pypi.yml
 
 
 ## Automatic PyPI wheels+tar upload with Travis (out-dated)
