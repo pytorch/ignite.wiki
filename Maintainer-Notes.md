@@ -268,3 +268,217 @@ def get_contributors_since_latest_release():
 print(", ".join(get_contributors_since_latest_release()))
 ```
 
+## Generate Draft for the Release Note
+
+Prerequisites 
+
+```bash
+git clone https://github.com/pytorch/ignite.git /tmp/ignite
+cd /tmp/ignite
+git branch
+git checkout <prev_release>
+git checkout <next_release>
+git checkout master
+
+pip install GitPython PyGithub pandas
+```
+
+Python script
+
+```python
+REPO = "pytorch/ignite"
+LOCAL_REPO = "/tmp/ignite"
+PREV = <prev_release>
+NEXT = <next_release>
+
+
+import time
+from git import Repo
+from github import Github
+import pandas
+
+
+def pprint(commit, idx=None, *args, **kw):
+    """Pretty print commit object.
+    """
+    date = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(commit.committed_date))
+    author = commit.author.name + ":"
+    message = commit.message.rsplit("\n")[0]
+    line = f"{str(idx) + ' ' if idx is not None else ''}{date} {author} {message}"
+    print(line, *args, **kw)
+
+
+def remove_reverted(commits_a: list, commits_b: list) -> list:
+    """Removes hashes of reverted feature: merge commit hash + revert commit hash.
+    """
+    reverted = []
+    new_commits = set((commit.hexsha for commit in commits_a)) - set((commit.hexsha for commit in commits_b))
+
+    for commit in commits_a:
+        if commit.hexsha in new_commits:
+            if "Revert " in commit.message.rsplit("\n")[0]:
+                hash_revert = commit.message.split("This reverts commit ")[-1].strip(".\n")
+                reverted.extend([commit.hexsha, hash_revert])
+
+    out = []
+    c = 1
+    for commit in commits_a:
+      if commit.hexsha not in reverted:
+          out.append(commit)
+      else:
+          pprint(commit, c)
+          c += 1
+
+    return out
+
+
+git_repo = Repo(LOCAL_REPO)
+
+
+# Get list of commit for branches
+commits_prev = list(git_repo.iter_commits(PREV))
+commits_next = list(git_repo.iter_commits(NEXT))
+commits_master = list(git_repo.iter_commits("master"))
+
+# Remove reverted commits (including revert commits)
+print(f"Removing these commits from {PREV}:")
+commits_prev = remove_reverted(commits_prev, commits_master)
+
+print(f"Removing these commits from {NEXT}:")
+commits_next = remove_reverted(commits_next, commits_master)
+
+diff_prev_master = set(commits_prev) - set(commits_master)
+diff_next_master = set(commits_next) - set(commits_master)
+
+print()
+print(f"master vs {PREV}:", len(diff_prev_master), "commits")
+print(f"master vs {NEXT}:", len(diff_next_master), "commits")
+
+
+same_hash_commits = set()
+diff_hash_same_message_commits = set()
+
+
+for c_next in commits_next:
+    for c_prev in commits_prev:
+        if c_next.hexsha == c_prev.hexsha:
+            same_hash_commits.add(c_next)
+
+
+diff_next_prev = [commit for commit in commits_next if commit not in same_hash_commits]
+
+for c_next in diff_next_prev:
+    for c_prev in diff_prev_master:
+        if c_next.hexsha != c_prev.hexsha:
+            if c_next.message == c_prev.message:
+                diff_hash_same_message_commits.add(c_next)
+
+diff_next_prev = [commit for commit in diff_next_prev if commit not in diff_hash_same_message_commits]
+
+# same = same_hash_commits.union(diff_hash_same_message_commits)
+print("Same hash:", len(same_hash_commits), "Diff hash, same message:", len(diff_hash_same_message_commits))
+
+# diff_next_prev = [commit for commit in diff_next_prev if commit not in same]
+print(f"{NEXT} vs {PREV}", len(diff_next_prev), "commits")
+
+print("Number of Commits:", len(diff_next_prev))
+
+c = 1
+for commit in commits_next:
+    if commit in diff_next_prev:
+        pprint(commit, c)
+        c += 1
+
+# Get list of all PRs
+g = Github()
+repo = g.get_repo(REPO)
+pulls = [*repo.get_pulls(state="all")]
+
+print("Total Number of PRs:", len(pulls))
+
+# We need a few columns:
+columns = (
+    "title",
+    "number",
+    "user",
+    "labels",
+    "state",
+    "draft",
+    "created_at",
+    "merged_at",
+    "merge_commit_sha",
+    "body",
+)
+
+_pulls = []
+
+for i, pull in enumerate(pulls):
+    _pulls.append((
+        pull.title,
+        pull.number,
+        pull.user.login,
+        list(map(lambda x: x.name, pull.labels)),
+        pull.state,
+        pull.draft,
+        pull.created_at,
+        pull.merged_at,
+        pull.merge_commit_sha,
+        pull.body,
+    ))
+
+
+pulls_df = pandas.DataFrame.from_records(_pulls, columns=columns)
+pulls_df_next = pulls_df.loc[pulls_df['merge_commit_sha'].isin([commit.hexsha for commit in diff_next_prev])]
+
+# Group by labels
+labels = {"no label": []}
+# Contributors
+contributors = set()
+duplicates = set()
+
+
+# Iterate over
+for index, row in pulls_df_next.iterrows():
+    
+    to_save = [row.title, row.number]
+
+    # print(row.number, row.title)
+
+    if not row.labels:
+        labels["no label"].append(to_save)
+
+    else:        
+        for label in row.labels:
+            if tuple(to_save) in duplicates:
+                to_save.append(True)
+            else:
+                duplicates.add(tuple(to_save))
+
+            if labels.get(label, None) is not None:
+                labels[label].append(to_save)
+            else:
+                labels[label] = [to_save]
+
+    contributors.add(row.user)
+
+c = 1
+
+for label, prs in labels.items():
+    print(f"\n## {label}\n")
+    for pr in prs:
+        print(f"- {'DUPLICATED ' if len(pr) == 3 else ''}{pr[0]} (#{pr[1]})")
+        c += 1
+
+
+# Get list of commits w/o PR
+no_pull = [commit for commit in diff_next_prev if commit.hexsha not in pulls_df_next.merge_commit_sha.to_list()]
+
+print()
+print("Commits w/o PR:")
+for i, commit in enumerate(no_pull, start=1):
+    pprint(commit, i)
+
+# Get list of contributor
+print(f"\n## Contributors {NEXT}\n")
+print(", ".join(map(lambda x: "@" + x, sorted(contributors))))
+```
