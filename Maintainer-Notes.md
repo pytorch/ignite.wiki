@@ -18,7 +18,10 @@ See corresponding GitHub Actions:
 
 ## Step two - Release note
 
-## Get your contributors for this release
+<details>
+<summary>
+Get your contributors for this release
+</summary>
 
 ```python
 import requests
@@ -56,7 +59,14 @@ def get_contributors_since_latest_release():
 print(", ".join(get_contributors_since_latest_release()))
 ```
 
-## Generate Draft for the Release Note
+</details>
+
+
+<details>
+<summary>
+Generate Draft for the Release Note
+</summary>
+
 
 Prerequisites 
 
@@ -270,6 +280,7 @@ for i, commit in enumerate(no_pull, start=1):
 print(f"\n## Contributors {NEXT}\n")
 print(", ".join(map(lambda x: "@" + x, sorted(contributors))))
 ```
+</details>
 
 
 --- 
