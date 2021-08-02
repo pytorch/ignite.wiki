@@ -282,6 +282,10 @@ print(", ".join(map(lambda x: "@" + x, sorted(contributors))))
 ```
 </details>
 
+## Step three - CI updates, docker images etc
+
+...
+
 
 --- 
 
