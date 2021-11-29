@@ -76,7 +76,14 @@ For more details, please see the [complete timeline](https://www.notion.so/0baea
 The technical content of our new website (https://pytorch-ignite.ai/getting-started/) is the result of this GSoD2021 work.
 
 - [Tutorials](https://pytorch-ignite.ai/tutorials/)
+    - Getting Started
+    - Distributed Training on CPUs, GPUs or TPUs
+    - Collective Communication with Ignite
 - [How-to Guides](https://pytorch-ignite.ai/how-to-guides/)
+    - How to install PyTorch-Ignite
+    - How to convert pure PyTorch code to Ignite
+    - How to do time profiling
+    - ... other 11 how-to guides
 
 > Were there any deliverables in the proposal that did not get created? List those as well.
 
