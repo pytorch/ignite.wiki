@@ -54,8 +54,6 @@ This was an unique opportunity for us to put ourselves in recruiter's shoes. Rec
 
 > Give a short overview of the timeline of your project (indicate estimated end date or intermediate milestones if project is ongoing).
 
-The scope of the project was quite heterogeneous and sometimes domain specific, some tasks required deeper understanding/investigation of the subject, methods and tooling resulting in more detailed review process and code validation. These include writing tutorials on more advanced topics like distributed training, reinforcement learning etc.
-
 The tasks were scheduled in priority according to [Diataxis framework](https://diataxis.fr/) recomendations. This allowed us to cover a significant space of the community needs, targeting end-users of various level of experience from beginner to advanced.
 
 The project is almost complete and most of intermediate milestones were achieved in time. For the overdue tasks there were no critical delays. The following goals were successfully achieved:
@@ -87,9 +85,7 @@ The technical content of our new website (https://pytorch-ignite.ai/getting-star
 
 > Were there any deliverables in the proposal that did not get created? List those as well.
 
-Unfortunately, certain tasks are not yet finished: https://github.com/pytorch-ignite/examples/issues and https://github.com/pytorch-ignite/pytorch-ignite.ai/issues/67
-
-We think to finish these tasks by the end of the year.
+Unfortunately, certain tasks are not yet finished: https://github.com/pytorch-ignite/examples/issues and https://github.com/pytorch-ignite/pytorch-ignite.ai/issues/67. We think to finish these tasks by the end of the year.
 
 ### Metrics
 
@@ -106,7 +102,7 @@ We proposed to measure the success of the project by the following metrics:
 
 **Increase in number of documentation contributions**: We participated in Hacktoberfest and in PyData Global Mentored Sprint this year where we incited participants to contribute to the documentation and we got 8 community PRs merged for https://github.com/pytorch-ignite/examples repository. Prior to this GSoD work, we had very small number of documentation contributions.
 
-We also checked our results if they asnwer the feedback we gathered from our first community survey ([see below](#Results-on-incorporating-the-feedback)).
+We also checked our results if they answer the feedback we gathered from our first community survey ([see below](#Results-on-incorporating-the-feedback)).
 
 As an additional metric, there is a plan to create the second community poll about our finalized documentation and compare the feedbacks with the first poll we did in the beginning.
 
@@ -116,9 +112,11 @@ As an additional metric, there is a plan to create the second community poll abo
 > What went well? What was unexpected? What hurdles or setbacks did you face? Do you consider your project successful? Why or why not? (If it's too early to tell, explain when you expect to be able to judge the success of your project.)
 
 Priyansi's integration into the team went perfectly. From the beginning she proposed a workplan that we agreed all together. She followed then the plan with minor changes discussed during our weekly meetings. 
-All the work done is of a good quality and the team approved it.
+All the work done is of good quality and the team approved it.
 
-In addition to the technical writing, we agreed that she could also help with community managment and communications. All these additional roles was done successfully.
+In addition to the technical writing, we agreed that she could also help with community management and communications. All these additional roles were done successfully.
+
+The scope of the project was quite heterogeneous and sometimes domain-specific, some tasks required deeper understanding/investigation of the subject, methods and tooling resulting in a more detailed review process and code validation. These include writing tutorials on more advanced topics like distributed training, reinforcement learning, etc.
 
 Although the work is not fully completed, the project can be considered successful, due to the quality of the technical documents provided and the organization carried out. We will be able to quantify the success with respect to proposed metrics in a few months.
 
@@ -128,9 +126,9 @@ Although the work is not fully completed, the project can be considered successf
 
 It is our first application and participation in Google Season of Docs and our project experience is very positive.
 
-During the project we learned how to recruit a suitable technical writer, how to onboard and integrate him/her into the team. We also learned how to manage our and his/her activity as one of difficult points is also managing team's time to be available to technical writer's questions, reviewing his/her work and other organizational things. Due to that we would reallocate differently the budget between technical writer and volunteers work in order to have at least one or two mentor(s) more available to work with the technical writer.
+During the project we learned how to recruit a suitable technical writer, how to onboard and integrate him/her into the team. We also learned how to manage our and his/her activity as one of the difficult points is also managing the team's time to be available to technical writer's questions, reviewing his/her work and other organizational things. Due to that we would reallocate differently the budget between technical writer and volunteers work in order to have at least one or two mentor(s) more available to work with the technical writer.
 
-In open-source scene project's sustainability is an important factor to take into account. Converting the technical writer to the project's documentation maintainer is a hard question. In our case, we would try to make that possible such that it could be another success of our GSoD program.
+In open-source scene project's sustainability is an important factor to take into account. Converting the technical writer to the project's documentation maintainer is a hard question. In our case, we are try to make that possible such that it could be another success of our GSoD program.
 
 
 ## Appendix
@@ -139,15 +137,15 @@ In open-source scene project's sustainability is an important factor to take int
 
 | Feedback | How has it been addressed? | Any WIP or future plans? |
 | --- | --- | --- |
-| Users were not satisfied with the flow of the documentation. | We have restructured our website into 4 segments based on Diataxis that clearly defines a flow when a user of any expertise visits the website. | Duplicated content needs to be removed from the old website.  |
+| Users were not satisfied with the flow of the documentation. | We have restructured our website into 4 segments based on Diataxis that clearly defines a flow when a user of any expertise visits the website. | Duplicated content needs to be removed from the old website.  Issue: https://github.com/pytorch/ignite/issues/2325|
 | Users were not satisfied with the clarity in the documentation. | We have simplified the content wherever we could, added prerequisites and links wherever we could. |  |
-| Need more tutorials on advanced features. | We have 3 intermediate and advanced tutorials. Along with that we have how-to guides and blogs on advanced topics. |  |
+| Need more tutorials on advanced features. | We have 3 intermediate and advanced tutorials. Along with that we have how-to guides and blogs on advanced topics. |  Pull Requests: https://github.com/pytorch-ignite/examples/pull/69, https://github.com/pytorch-ignite/examples/pull/49, https://github.com/pytorch-ignite/examples/pull/73|
 | Need more examples on popular vision, text, etc tasks | We have a transformers tutorial trained on IMDb reviews, a machine translation tutorial and a GANs blog on CelebA dataset. |  |
 | Need more examples of interesting use cases. | How-to guides address different problems that can be solved with Ignite. There are 10 different kinds of guides on the website currently. |  |
-| Need more FAQs | We converted some of the common questions asked on our Discord and issues to how-to guides. |  |
+| Need more FAQs | We converted some of the common questions asked on our Discord and issues to how-to guides. | Pull Requests: https://github.com/pytorch-ignite/examples/pull/71 |
 | Need more blogs | We have 3 new blogs on various topics. |  |
 | Need more illustrations | Our tutorials and blogs utilize custom illustrations wherever needed. One example can be seen in the collective communication tutorial in which we explain different functions through a diagram. |  |
-| More multi GPU guidance and documentation | Our Distributed Training with CIFAR10 tutorial addresses that. |  |
+| More multi GPU guidance and documentation | Our Distributed Training with CIFAR10 tutorial addresses that. | https://github.com/pytorch-ignite/examples/issues/67 |
 | Interactive minimal examples | All our examples are written in notebooks which can quickly run on Google Colab.  |  |
 | Some API docs lack examples |  | Need to go through the API docs and create PRs where examples are missing |
 | More social media visibility | We have been active on Twitter, Discord and Facebook posting about new announcements, hosting public meetings, etc. |  |
