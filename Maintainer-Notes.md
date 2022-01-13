@@ -72,12 +72,7 @@ Prerequisites
 
 ```bash
 git clone https://github.com/pytorch/ignite.git /tmp/ignite
-cd /tmp/ignite
-git branch
-git checkout <prev_release>
-git checkout <next_release>
-git checkout master
-
+cd /tmp/ignite && git branch && git checkout <prev_release> && git checkout <next_release> && git checkout master
 pip install GitPython PyGithub pandas
 ```
 
