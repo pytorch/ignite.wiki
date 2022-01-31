@@ -21,5 +21,5 @@ To be considered as a GSoC student, it is necessary to have **at least 3 accepte
 * [Engine refactoring](#improve-metrics-module) (~175 hours)
 
 
-!!! Work in progress, information will be updated before Feb 1st 2022 !!!
+!!! Work in progress, information will be updated soon !!!
 
