@@ -8,7 +8,7 @@ We are using [Github Projects](https://github.com/pytorch/ignite/projects?query=
 - provide distributed framework support via `ignite.distributed`: XLA (e.g. TPU), Horovod
 - provide new higher-level API based on `Engine` to simplify the usage while keeping flexibility as a contrib module
 - provide helper on data management via `ignite.data`: sampling, multi-dataloaders
-- provide more intergrations with other tools to simplify Machine/Deep Learning end-to-end applications.
+- provide more integrations with other tools to simplify Machine/Deep Learning end-to-end applications.
 - visibility and communications
 
 ### Codebase maintenance
