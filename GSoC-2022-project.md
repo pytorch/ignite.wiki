@@ -86,7 +86,7 @@ We would expect at least 5 medium items from the above list to be done for this 
 ### Potential mentors:
 
 * Victor [vfdev-5](https://github.com/vfdev-5)
-<!-- * Sylvain [sdesrozis](https://github.com/sdesrozis) -->
+* Sylvain [sdesrozis](https://github.com/sdesrozis)
 
 
 
@@ -130,6 +130,6 @@ We would expect at least 4 medium items from the above list to be done for this 
 ### Potential mentors:
 
 * Victor [vfdev-5](https://github.com/vfdev-5)
-<!-- * Sylvain [sdesrozis](https://github.com/sdesrozis) -->
+* Sylvain [sdesrozis](https://github.com/sdesrozis)
 
 
