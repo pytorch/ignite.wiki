@@ -96,7 +96,7 @@ According to our [Roadmap](https://github.com/pytorch/ignite/wiki/Roadmap), we w
 
 In this project we would like to provide more examples of PyTorch-Ignite using other tools bringing new features or insights, e.g. federated learning, interpretability, hyper-parameter tuning, etc.
 
-- (medium) Code an example for federated learning with PySift or any other equivalent tool. [#1378](https://github.com/pytorch/ignite/issues/1378).
+- (medium) Code an example for federated learning with PySift or any other equivalent tool ([openfl](https://github.com/intel/openfl), ...). [#1378](https://github.com/pytorch/ignite/issues/1378)
 
 - (medium) Code an example of hyper-parameters tuning using Ray tune, [#1735](https://github.com/pytorch/ignite/issues/1735)
 
