@@ -17,18 +17,16 @@ To be considered as a GSoC student, it is necessary to have **at least 3 accepte
 
 # Projects
 
-* [Improve Metrics module](#improve-metrics-module) (~175 hours)
-* [Examples and integrations](#examples-and-integrations) (~175 hours)
+* [Improve Metrics module](#improve-metrics-module) (175 hours)
+* [Examples and integrations](#examples-and-integrations) (175 hours)
 
-<!-- * [Engine refactoring](#engine-refactoring) (~175 hours) -->
+---
 
-
-## Improve Metrics module
+## Improve Metrics module (175 hours)
 
 [Metrics module](https://pytorch.org/ignite/metrics.html) in PyTorch-Ignite proposes very unique features to evaluate a trained PyTorch model in an online manner and for any type of computation settings (single process or distributed configuration). Namely, the module provides essential metrics for classification/segmentation tasks and various regression metrics.
 
 The plan for the improvements contains the following topics:
-
 
 Note: task complexity is indicated as _easy, medium, hard_.
 
@@ -65,16 +63,19 @@ Note: task complexity is indicated as _easy, medium, hard_.
 - (medium) Output type (e.g. logits or probas) for mertrics input
   - Related issue and PR [#1354](https://github.com/pytorch/ignite/pull/1354)
 
-
-
 ### Expected outcome
 
 We would expect at least 5 medium items from the above list to be done for this project. In addition, it would be nice to have a short blog post communicating about the work done.
 
+### Required skills
+
+- [x] Intermediate level for Python and Git
+- [x] Intermediate knowledge of PyTorch
+- [x] Beginner knowledge of PyTorch-Ignite codebase
 
 ### Preferred skills and mindset
 
-- [x] Fluent with Python
+- [x] Fluent with Python and Git
 - [x] Already trained neural networks with PyTorch
 - [x] Willing to maintain AI-related open-source project
 - [x] Curiosity and motivation to learn new technical things
@@ -83,12 +84,16 @@ We would expect at least 5 medium items from the above list to be done for this 
 
 4 / 5
 
+### Expected project size 
+
+175 hours
+
 ### Potential mentors:
 
 * Victor [vfdev-5](https://github.com/vfdev-5)
 * Sylvain [sdesrozis](https://github.com/sdesrozis)
 
-
+---
 
 ## Examples and integrations
 
@@ -115,6 +120,13 @@ We may decide later about example format: a tutorial or plain script or a templa
 
 We would expect at least 4 medium items from the above list to be done for this project. In addition, it would be nice to have a short blog post communicating about the work done.
 
+
+### Required skills
+
+- [x] Intermediate level for Python and Git
+- [x] Intermediate knowledge of PyTorch
+- [x] Beginner knowledge of PyTorch-Ignite codebase
+
 ### Preferred skills and mindset
 
 - [x] Fluent with Python
@@ -126,6 +138,9 @@ We would expect at least 4 medium items from the above list to be done for this 
 
 4 / 5
 
+### Expected project size 
+
+175 hours
 
 ### Potential mentors:
 
