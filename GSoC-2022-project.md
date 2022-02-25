@@ -82,7 +82,7 @@ We would expect at least 5 medium items from the above list to be done for this 
 
 ### Complexity rating
 
-4 / 5
+4 / 5 or medium
 
 ### Expected project size 
 
@@ -95,7 +95,7 @@ We would expect at least 5 medium items from the above list to be done for this 
 
 ---
 
-## Examples and integrations
+## Examples and integrations (175 hours)
 
 According to our [Roadmap](https://github.com/pytorch/ignite/wiki/Roadmap), we would like to provide more integrations with other tools to simplify Machine/Deep Learning end-to-end applications.
 
@@ -136,7 +136,7 @@ We would expect at least 4 medium items from the above list to be done for this 
 
 ### Complexity rating
 
-4 / 5
+4 / 5 or medium
 
 ### Expected project size 
 
