@@ -107,7 +107,9 @@ In this project we would like to provide more examples of PyTorch-Ignite using o
 
 - (medium) Code an example using ffcv : https://ffcv.io/
 
-- (medium) Code an example using [zenml](https://github.com/zenml-io/zenml)
+- (medium) Code an example using [zenml](https://github.com/zenml-io/zenml) or a similar tool
+
+- (hard) Port Detectron2 training script and use ignite instead of custom trainer.
 
 - (hard) Define a scope and code an example using [pytorch Distributed RPC framework](https://pytorch.org/tutorials/intermediate/rpc_tutorial.html).
 
@@ -118,7 +120,7 @@ We may decide later about example format: a tutorial or plain script or a templa
 
 ### Expected outcome
 
-We would expect at least 4 medium items from the above list to be done for this project. In addition, it would be nice to have a short blog post communicating about the work done.
+We would expect at least 4 medium items (hard item == 2 medium) from the above list to be done for this project. In addition, it would be nice to have a short blog post communicating about the work done.
 
 
 ### Required skills
