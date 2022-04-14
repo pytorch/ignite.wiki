@@ -36,7 +36,7 @@ Note: task complexity is indicated as _easy, medium, hard_.
   - Remains: Improve `EpochMetric` to correctly gather the output (see [#1758](https://github.com/pytorch/ignite/pull/1758)) and all related metrics: PrecisionRecallCurve, AveragePrecision.  
   - Explore asymmetric distributed metrics computation: [PyTorch uneven distributed input support](https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.join)
 
-- (medium) Provide configurable distributed metrics reduce/gather methods ([#1242](https://github.com/pytorch/ignite/issues/1242))
+- (medium) Provide configurable distributed metrics reduce/gather methods ([#1288](https://github.com/pytorch/ignite/issues/1288) [#1242](https://github.com/pytorch/ignite/issues/1242))
 
 - (hard) Provide new metrics for object detection task: implement mean Average Precision metric
   - Implement the metric and its tests
