@@ -3,11 +3,12 @@
 ## Step one - branch cut
 
 - [ ] Cut a branch from master:
-  - Branch name should be "X.Y.Z" without prefix "v"
+  - Cherry-pick to `master` the commit like "Change docs versionadded/changed 0.5.X -> 0.4.10"
+  - Branch name should be "X.Y.Z" without prefix "v"  
   - Optionally, revert commits that should not go to the release
 - [ ] Draft new release note
 - [ ] Tag name: "vX.Y.Z"
-- [ ] Make sure to point to the branch (not master)
+- [ ] Make sure to point to the branch (not `master` !)
 
 
 Created release binaries will be uploaded to [pypi](https://pypi.org/project/pytorch-ignite/) and [conda](https://anaconda.org/pytorch/ignite).
