@@ -75,6 +75,7 @@ $ ls /output/*
 ```
 
 Toolbox specification is open for improvements.
+We can also inspire from [code-generator](https://code-generator.pytorch-ignite.ai/).
 
 
 ### Expected outcome
