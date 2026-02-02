@@ -21,7 +21,7 @@ To be considered as a GSoC student, it is necessary to have **at least 3 accepte
 
 # Projects
 
-* [Development of a toolbox for training language models] (175 hours)
+* Development of a toolbox for training language models (175 hours)
 
 ---
 
@@ -57,7 +57,6 @@ $ ls
 configs/new_transformer__reverse_string.yaml
 models/new_transformer.py
 main.py
-
 ```
 
 4) Run the training:
@@ -74,6 +73,9 @@ $ ls /output/*
 /output/new_transformer__reverse_string/20260202_0123/code/{main.py,new_transformer.py,...}
 /output/new_transformer__reverse_string/20260202_0123/tensorboard/...
 ```
+
+Toolbox specification is open for improvements.
+
 
 ### Expected outcome
 
