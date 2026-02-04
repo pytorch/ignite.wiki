@@ -110,6 +110,7 @@ We can also inspire from [code-generator](https://code-generator.pytorch-ignite.
 ### Potential mentors:
 
 * Victor [vfdev-5](https://github.com/vfdev-5)
+* Gonzalo [goanpeca](https://github.com/goanpeca)
 
 ---
 
