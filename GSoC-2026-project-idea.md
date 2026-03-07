@@ -38,15 +38,16 @@ We do not aim to train Large Language Models on large language corpus.
 
 ### Usage ideas (open for improvements)
 
-1) Install the toolbox: `pip install <toolbox-name>` (package name subject to change)
+1) Install the toolbox: `pip install trainite` (package name `trainite` may be subject to change)
 
 2) Initialize a reusable training script:
 ```bash
-$ ignite-lmtt init --dataset=string-reverse
+$ trainite init --dataset=string-reverse
 $ ls
 
 configs/config.yaml
 models/lang_model.py
+datasets/str_rev_dataset.py
 main.py
 ```
 
